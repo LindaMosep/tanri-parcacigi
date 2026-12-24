@@ -1,0 +1,195 @@
+{
+ "ad": "Tanrı Parçacığı",
+ "aciklama": "Tek modül listesi. Yeni modül buraya eklenir; kod kendi klasöründe kalır, kopyalanmaz.",
+ "moduller": [
+  {
+   "ad": "Merkez (Kai)",
+   "yer": "~/Projects/kai-birlesim",
+   "ne": "Her söz önce buraya girer; yönlendirir, hatırlar, onay kapısı",
+   "kapi": 8160,
+   "baslat": "python3 -I moduller/merkez.py ac",
+   "ister": [
+    "python3"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Kai Code",
+   "yer": "~/Projects/kai-code",
+   "ne": "Terminalden Kai ile çalışma, canlı işler",
+   "kapi": null,
+   "baslat": "./pencere.sh",
+   "ister": [
+    "prompt_toolkit",
+    "Merkez (Kai)"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Yürütücü",
+   "yer": "~/Projects/kai-yurutucu",
+   "ne": "Kuyruktaki işi işçiye verir",
+   "kapi": null,
+   "baslat": "python3 -I yurut.py",
+   "ister": [
+    "claude",
+    "Merkez (Kai)"
+   ],
+   "durum": "sahibin onayını bekliyor"
+  },
+  {
+   "ad": "Ana ekran",
+   "yer": "~/Projects/masa-ozel",
+   "ne": "İşler, sorular, istek yazma",
+   "kapi": 8795,
+   "baslat": "node sunucu.mjs",
+   "ister": [
+    "node 22"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Panel yöneticisi",
+   "yer": "~/Projects/panel",
+   "ne": "Panelleri ekranlar arasında taşır",
+   "kapi": 8172,
+   "baslat": "python3 -I panel.py",
+   "ister": [
+    "KWin"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Söz ekranı",
+   "yer": "~/Projects/soz-ekrani",
+   "ne": "Akan sözler, karaoke, 3B sahneler; şarkı bilgisini verir",
+   "kapi": 8181,
+   "baslat": "./sunucu.py",
+   "ister": [
+    "node",
+    "flow/core (ytm.mjs)"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Bağ haritası",
+   "yer": "~/Projects/bag-kontrol",
+   "ne": "Fikir haritası, zihin akışı, geliştirme",
+   "kapi": 8151,
+   "baslat": "python3 servis.py",
+   "ister": [
+    "ses/ modeli 2,4 GB"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Ekranlar",
+   "yer": "~/Projects/ekran",
+   "ne": "Şimdi ekranı ve pencereleri geri açan betik",
+   "kapi": 8150,
+   "baslat": "./ac.sh",
+   "ister": [
+    "KWin"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "PC sesi",
+   "yer": "~/Projects/pc-ses",
+   "ne": "Otomatik mikser, ekolayzer, telefona ses",
+   "kapi": 8170,
+   "baslat": "python3 -I sunucu.py",
+   "ister": [
+    "pipewire"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "PC ekranı",
+   "yer": "~/Projects/pc-ekran",
+   "ne": "Telefona PC görüntüsü, yalnız bakma",
+   "kapi": 8171,
+   "baslat": "python3 -I sunucu.py",
+   "ister": [
+    "pipewire"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Ekran kartı",
+   "yer": "~/Projects/ekran-karti",
+   "ne": "RTX 4070 sürücüsüne geçiş; olmazsa geri döner",
+   "kapi": null,
+   "baslat": "gecis.sh",
+   "ister": [
+    "NVIDIA 580.173.02 açık modüller",
+    "libnvidia-extra-580"
+   ],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Yazı kuralı",
+   "yer": "~/Projects/yazi-kurali",
+   "ne": "Bütün metinlerin yazı tipi ve okuma kuralı",
+   "kapi": null,
+   "baslat": null,
+   "ister": [],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Kemiksiz ve sistem tohumu",
+   "yer": "~/Projects/turkce-dil-os",
+   "ne": "Türkçe dil katmanı ve sistem başlangıcı",
+   "kapi": null,
+   "baslat": null,
+   "ister": [],
+   "durum": "ilk sürüm"
+  },
+  {
+   "ad": "Kai sesi",
+   "yer": "~/Projects/kai-sesi",
+   "ne": "Türkçe ses adayları",
+   "kapi": null,
+   "baslat": null,
+   "ister": [
+    "supertonic"
+   ],
+   "durum": "sahip seçecek"
+  },
+  {
+   "ad": "Adlar",
+   "yer": "~/Projects/ad",
+   "ne": "İşletim sistemi ve dilin adları, öbür dillerdeki öneriler",
+   "kapi": null,
+   "baslat": null,
+   "ister": [],
+   "durum": "calisiyor"
+  },
+  {
+   "ad": "Flow",
+   "yer": "~/Projects/flow",
+   "ne": "Müzik ve film uygulaması; söz ekranı yenilemesi dalı flow/soz-1223",
+   "kapi": null,
+   "baslat": null,
+   "ister": [
+    "node"
+   ],
+   "durum": "yarım, yayınlanmadı"
+  }
+ ],
+ "tohuma_girmez": [
+  "veri/ klasörleri ve belirteçler",
+  "sahibin sözleri, yazıları, sesi",
+  "ortam*, model, node_modules (yeniden kurulur)"
+ ],
+ "eski_surumler": [
+  "kai-girdi",
+  "kai-merkez",
+  "kai-onay",
+  "kai-ozerk",
+  "kai-denetim",
+  "bag-3b",
+  "bag-haritasi",
+  "harita-ses"
+ ]
+}

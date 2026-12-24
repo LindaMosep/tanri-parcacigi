@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tanrı Parçacığı</title><style>
+@font-face{font-family:Lexend;src:url(/Lexend.ttf);font-weight:100 900}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--zemin:#0b0f14;--yuz:#141b23;--yuz2:#1e2630;--cizgi:#2a3441;--yazi:#eef2f6;--yazi2:#b6c1ce;--vurgu:#5eead4;--ustu:#06231f;--hiz:.24s cubic-bezier(.2,.7,.2,1)}
+html{background:var(--zemin)}
+body{margin:0;color:var(--yazi);font:18px/1.5 Lexend,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;background:radial-gradient(90% 40% at 100% 0,#5eead41f,transparent 70%) no-repeat}
+header{height:122px;padding:48px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:27px;line-height:1.2;font-weight:650;letter-spacing:-.02em;margin:0}
+#kure{width:64px;height:64px;flex:none}
+/* 15T'nin kirik yeri (122-193) bos kalir */body.kirik main{padding-top:75px}
+main{padding:8px 16px 32px;max-width:760px;margin:0 auto}
+#l{display:grid;gap:12px}
+.k{padding:18px 20px;border-radius:24px;background:var(--yuz);box-shadow:inset 0 1px #ffffff0d,0 12px 32px -24px #000}
+#l>.k{animation:gir .42s cubic-bezier(.2,.7,.2,1) both}
+#l>.k:nth-child(2){animation-delay:.04s}#l>.k:nth-child(3){animation-delay:.08s}#l>.k:nth-child(4){animation-delay:.12s}#l>.k:nth-child(n+5){animation-delay:.16s}
+@keyframes gir{from{opacity:0;transform:translateY(14px)}}
+.k.one{background:linear-gradient(135deg,#17413c,#141b23 72%)}
+#z,#q{margin-bottom:12px}
+h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0}p{margin:5px 0 0;color:var(--yazi2)}
+small{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:17px;color:var(--vurgu)}
+small::before{content:"";width:8px;height:8px;border-radius:9px;background:currentColor;box-shadow:0 0 0 4px #5eead422}
+.dur{color:#ffc27a}.dur::before{box-shadow:0 0 0 4px #ffc27a22}
+.sat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button,a.b{font:inherit;color:var(--yazi);background:var(--yuz2);border:1px solid var(--cizgi);border-radius:99px;min-height:52px;padding:11px 22px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform var(--hiz),background var(--hiz),color var(--hiz)}
+button:active,a.b:active{transform:scale(.95)}
+button[aria-pressed=true],a.b,#zo{background:var(--vurgu);color:var(--ustu);border-color:var(--vurgu);font-weight:600}
+#z .sat{flex-wrap:nowrap}#z .sat button{flex:1;padding:11px 8px}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
+#m{color:var(--yazi2);padding:0 4px}#m:not(:empty){margin-bottom:12px}
+.bos{height:112px;border-radius:24px;background:linear-gradient(100deg,var(--yuz) 30%,var(--yuz2) 50%,var(--yuz) 70%) 0 0/300% 100%;animation:akis 1.4s linear infinite}
+@keyframes akis{from{background-position:100% 0}to{background-position:0 0}}
+@media(orientation:landscape){header{height:auto;padding:16px 24px 8px 70px}body.kirik main{padding:8px 24px 24px 70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><h1 id="b"></h1><canvas id="kure" width="192" height="192" aria-hidden="true"></canvas></header><main><div id="z" class="k one" hidden><h2 id="zs"></h2><p id="zk"></p><div class="sat"><button data-n="onceki">Önceki</button><button data-n="degistir" id="zo"></button><button data-n="sonraki">Sonraki</button></div></div><div id="q" class="k" hidden><h2>Kulaklık</h2><p id="qd"></p><div class="sat" id="qs"></div></div><div id="m" role="status"></div><div id="l"><div class="bos"></div><div class="bos"></div><div class="bos"></div></div></main><script>
+const $=i=>document.getElementById(i),e=(t,m,c)=>{const x=document.createElement(t);if(m)x.textContent=m;if(c)x.className=c;return x},m=t=>$('m').textContent=t||'';
+if(Math.max(screen.height,screen.width)/Math.min(screen.height,screen.width)>2.1&&devicePixelRatio>3)document.body.classList.add('kirik');
+const DUR={calisiyor:'Çalışıyor'},YER={sol:'Sol ekran',orta:'Orta ekran',sag:'Sağ ekran',telefon:'Telefon',gozluk:'Gözlük'};
+const al=async(y,v)=>{const r=await fetch(y,v?{method:'POST',headers:{'X-Tp':'1'},body:JSON.stringify(v)}:{});const j=await r.json();if(!r.ok)throw Error(j.mesaj||'Olmadı.');return j};
+const S={'/moduller':['Tanrı Parçacığı',async()=>{const j=await al('/api/moduller');$('l').replaceChildren(...j.moduller.map(x=>{const k=e('div','','k');k.append(e('h2',x.ad),e('p',x.ne),e('small',DUR[x.durum]||x.durum,x.durum==='calisiyor'?'':'dur'));if(x.ac){const s=e('div','','sat'),a=e('a','Aç','b');a.href=x.ac;s.append(a);k.append(s)}return k}));const g=e('div','','k'),gs=e('div','','sat'),ga=e('a','Aç','b');ga.href='/ac/gozluk';gs.append(ga);g.append(e('h2','Gözlük'),e('p','VR Box görünümü.'),gs);$('l').prepend(g);m(j.moduller.length?(j.an?'':'PC kapalı, son bilinen liste.'):'Liste henüz PC’den gelmedi.')}],
+'/paneller':['Paneller',async()=>{const j=await al('/api/paneller');$('l').replaceChildren(...j.paneller.map(x=>{const k=e('div','','k'),s=e('div','','sat');k.append(e('h2',x.ad));for(const y in YER){const b=e('button',YER[y]);b.setAttribute('aria-pressed',x.yer===y);b.onclick=async()=>{m('Taşınıyor…');try{const c=await al('/api/tasi',{panel:x.id,yer:y});await S['/paneller'][1]();m(c.mesaj)}catch(h){m(h.message)}};s.append(b)}k.append(s);return k}))}],
+'/donanim':['Yerdeki donanım',async()=>{const y=(b,p,u,t)=>{const k=e('div','','k'),s=e('div','','sat'),a=e('a',t,'b');a.href=u;s.append(a);k.append(e('h2',b),e('p',p),s);return k};$('l').replaceChildren(y('Şema','Fotoğraflarından çıkan eşya listesi, yerdeki düzen ve neyin neye bağlanacağı.','/sema','Şemayı aç'),y('Kamerada göster','Kamerayı eşyaya tut, etiketleri kendin yerleştir. Gerçek telefonda henüz denenmedi.','http://localhost:8915/','Kamerayı aç'))}]};
+const mz=async()=>{try{const v=await al('/api/muzik');$('z').hidden=!v.ad||location.pathname==='/donanim';$('zs').textContent=v.ad||'';$('zk').textContent=v.sarkici||'';$('zo').textContent=v.caliyor?'Duraklat':'Çal'}catch(h){$('z').hidden=true}};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{try{const c=await al('/api/muzik',{ne:b.dataset.n});if(c.mesaj!=='Tamam.')m(c.mesaj)}catch(h){m(h.message)}setTimeout(mz,700)});mz();setInterval(mz,2500);
+const kl=async()=>{try{const v=await al('/api/kulaklik'),b=(v.cihazlar||[]).find(c=>c.bagli);$('q').hidden=!v.an||location.pathname==='/donanim';if(!v.an)return;$('qd').textContent=b?b.ad+' 15T’ye bağlı.':v.yer?'Kulaklık '+v.yer+' telefonunda.':'Bağlı değil.';
+const y=(t,p,g)=>{const x=e('button',t);if(p!==null)x.setAttribute('aria-pressed',p);x.onclick=async()=>{m('Bekle…');try{m((await al('/api/kulaklik',g)).mesaj)}catch(h){m(h.message)}kl()};return x};
+$('qs').replaceChildren(...v.cihazlar.filter(c=>!c.bagli).map(c=>y(c.ad+' bağla',null,{ne:'bagla',ad:c.ad})),y(v.oto?'Kendiliğinden bağlan: açık':'Kendiliğinden bağlan: kapalı',v.oto,{ne:'oto',acik:!v.oto}))}catch(h){$('q').hidden=true}};kl();setInterval(kl,7000);
+const s=S[location.pathname];$('b').textContent=s[0];s[1]().catch(h=>{$('l').replaceChildren();m(h.message)});
+/* Tanri Parcacigi kuresi (uygulamadaki Tasarim.Kure ile ayni dagilim) */
+(()=>{const c=$('kure').getContext('2d'),N=140,sabit=matchMedia('(prefers-reduced-motion:reduce)').matches,
+P=Array.from({length:N},(_,i)=>{const h=1-2*(i+.5)/N,r=Math.sqrt(1-h*h),a=i*2.399963;return[Math.cos(a)*r,h,Math.sin(a)*r]});
+const ciz=t=>{c.clearRect(0,0,192,192);const a=t/4000,co=Math.cos(a),si=Math.sin(a);c.fillStyle='#5eead4';
+for(const[x,y,z]of P){const d=(z*co-x*si+1)/2,k=80*(1+.03*Math.sin(t/620+y*3));c.globalAlpha=.16+.84*d;c.beginPath();c.arc(96+(x*co+z*si)*k,96+y*k,1.2+2.2*d,0,7);c.fill()}
+if(!sabit)requestAnimationFrame(ciz)};ciz(0)})();
+</script></body></html>

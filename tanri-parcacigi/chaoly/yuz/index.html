@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaoly</title><link rel="stylesheet" href="/stil.css"></head>
+<body>
+<header><strong class="ad">Chaoly</strong><span id="ben"></span></header>
+<p id="mesaj" role="status" hidden></p>
+
+<main id="giris" hidden>
+  <h1>Paylaş, kirala, yardımlaş</h1>
+  <form data-uc="katil"><label>Adın <input name="ad" maxlength="40" required></label><button>Katıl</button></form>
+  <details><summary>Giriş kodum var</summary><form data-uc="gir"><label>Kod <input name="anahtar" required autocomplete="off"></label><button>Gir</button></form></details>
+</main>
+
+<main id="ic" hidden>
+  <p id="kod" hidden></p>
+  <nav><button data-bolum="esyalar">Yakınımda</button><button data-bolum="kiralar">Kiralarım</button><button data-bolum="paylasim">İhtiyaçlar</button></nav>
+
+  <section id="esyalar">
+    <div class="satir"><label>Enlem <input id="enlem" inputmode="decimal" size="8"></label><label>Boylam <input id="boylam" inputmode="decimal" size="8"></label><button id="bul" type="button">Konumumu al</button></div>
+    <p class="soluk">Konumun yaklaşık 1 km olarak saklanır.</p>
+    <details><summary>Eşya koy</summary><form data-uc="esyaEkle" data-konum>
+      <label>Adı <input name="ad" maxlength="60" required></label>
+      <label>Açıklama <input name="aciklama" maxlength="500"></label>
+      <label>Günlük bedel <input name="gunluk" type="number" min="1" required></label>
+      <label>Karşılığı <select name="birim"><option value="ortak">ortak birim</option><option value="baht">baht (elden)</option></select></label>
+      <button>Yayınla</button></form></details>
+    <ul id="esyaListe"></ul>
+  </section>
+
+  <section id="kiralar"><ul id="kiraListe"></ul></section>
+
+  <section id="paylasim">
+    <p class="not">Burada konuşanlar uzman değil. Acil durumda: Tayland 1323, Türkiye 112.</p>
+    <form data-uc="paylas">
+      <label>Konu <select name="tur" id="tur"></select></label>
+      <label>Anlat <textarea name="metin" maxlength="1000" rows="3" required></textarea></label>
+      <label class="kutu"><input type="checkbox" name="adsiz"> Adım görünmesin</label>
+      <button>Paylaş</button></form>
+    <ul id="yaziListe"></ul>
+  </section>
+  <p><button id="cik" type="button">Çıkış</button></p>
+</main>
+<script src="/uygulama.js"></script>
+</body></html>

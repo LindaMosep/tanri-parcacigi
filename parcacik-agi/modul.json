@@ -1,0 +1,1 @@
+{"ne": "Parçacık ağı ve ortak havuz", "komutlar": {"sina": ["python3", "-I", "sina_havuz.py"]}, "parca": {"ad": "sinyal", "komut": ["python3", "-B", "parca.py"], "adimlar": {"coz": [["yazı"], "kayit"], "yazi": [["kayit"], "yazı"]}, "olc": [{"ornek": "sinyal", "adimlar": ["sinyal.coz", "sinyal.yazi"], "hazirla": ["python3", "-B", "codec.py", "imzala"]}]}}

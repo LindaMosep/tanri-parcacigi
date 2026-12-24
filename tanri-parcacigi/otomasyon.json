@@ -1,0 +1,24 @@
+{
+ "aciklama": "Linkage'a dönüşebilecek işler. Adımda bag:true = sabit komuta bağlandı. komut yalnız her adım bağlıysa çalışır; silme, ödeme, mesaj, yayın işi buraya komutla yazılmaz.",
+ "isler": [
+  {"id": "sozler", "ad": "Sözlerini sakla", "yer": "~/Projects/sahip-notlari", "komut": ["python3", "-I", "topla.py"],
+   "adimlar": [{"ad": "Kayıtları topla", "bag": true}, {"ad": "Deftere ekle", "bag": true}]},
+  {"id": "telefon", "ad": "Redmi'yi bağla", "yer": "~/Projects/tp-telefon", "komut": ["./baglan.sh"],
+   "adimlar": [{"ad": "PC tarafını aç", "bag": true}, {"ad": "Kabloyla bağla", "bag": true}]},
+  {"id": "yerlesim", "ad": "Pencere dizilişi", "olc": "~/Projects/yerlesim/veri/gunluk.jsonl", "nasil": "Söylemen yeter."},
+  {"id": "duyuru", "ad": "Toplu duyuru",
+   "adimlar": [{"ad": "Yazıyı tek yerde yaz", "bag": true}, {"ad": "Görseli hazırla", "bag": true}, {"ad": "Kanallara kendiliğinden gönder", "bag": false}, {"ad": "Telefonda Gönder'e bas", "bag": false}]},
+  {"id": "fiverr-haber", "ad": "Fiverr haberini aç", "yer": "~/Projects/fiverr-bag", "komut": ["./ac.sh"],
+   "adimlar": [{"ad": "Müşteri mesajını izle", "bag": true}]},
+  {"id": "fiverr-bekleyen", "ad": "Fiverr'da bekleyenler", "yer": "~/Projects/fiverr-bag", "komut": ["python3", "-I", "bag.py", "bekleyen"],
+   "adimlar": [{"ad": "Bildirimleri göster", "bag": true}]},
+  {"id": "fiverr-ac", "ad": "Fiverr'ı telefonda aç", "yer": "~/Projects/fiverr-bag", "komut": ["python3", "-I", "bag.py", "ac"],
+   "adimlar": [{"ad": "Uygulamayı aç", "bag": true}]},
+  {"id": "fiverr-cevap", "ad": "Fiverr cevabı",
+   "adimlar": [{"ad": "Mesajı haber al", "bag": true}, {"ad": "Cevabı yaz", "bag": false}, {"ad": "Gönder'e bas", "bag": false}]},
+  {"id": "fiverr-ilan", "ad": "Fiverr ilanı",
+   "adimlar": [{"ad": "Yazı ve görseli hazırla", "bag": false}, {"ad": "Yayınla", "bag": false}]},
+  {"id": "bag-claude-code", "ad": "Claude Code bağlantısı", "adimlar": [{"ad": "Bağlandı", "bag": true}]},
+  {"id": "bag-yerlesim", "ad": "yerlesim bağlantısı", "adimlar": [{"ad": "Bağlandı", "bag": true}]}
+ ]
+}
